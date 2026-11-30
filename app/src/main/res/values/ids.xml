@@ -1,0 +1,1 @@
+<resources><item name="weight" type="id"/><item name="height" type="id"/><item name="weight_unit" type="id"/><item name="height_unit" type="id"/><item name="calculate" type="id"/><item name="reset" type="id"/><item name="result" type="id"/><item name="category" type="id"/></resources>
