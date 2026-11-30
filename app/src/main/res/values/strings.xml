@@ -1,0 +1,10 @@
+<resources>
+<string name="title">BMI calculator</string><string name="subtitle">COMP1786 · Logbook 1</string>
+<string name="intro">Enter sample measurements and choose their units.</string>
+<string name="weight">Weight</string><string name="height">Height</string>
+<string name="calculate">Calculate BMI</string><string name="reset">Reset</string>
+<string name="ready">Your result will appear here</string>
+<string name="note">Adult reference categories (ages 20+). BMI is a screening measure, not a diagnosis. These categories do not apply to children or teenagers.</string>
+<string-array name="weight_units"><item>kg</item><item>lb</item></string-array>
+<string-array name="height_units"><item>cm</item><item>m</item><item>in</item></string-array>
+<string name="invalid">Check the highlighted fields</string></resources>
