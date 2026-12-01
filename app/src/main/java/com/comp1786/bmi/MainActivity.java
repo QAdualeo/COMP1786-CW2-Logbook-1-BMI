@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         weight = field(card,getString(R.string.weight),"e.g. 70",weightUnit,R.id.weight);
         height = field(card,getString(R.string.height),"e.g. 175",heightUnit,R.id.height);
         card.addView(text("Accepted: 20–350 kg and 80–250 cm, or equivalent units.",12,false));
-        Button calculate = new Button(this); calculate.setId(R.id.calculate); calculate.setText(R.string.calculate); calculate.setTextColor(Color.WHITE); calculate.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(36,93,R.id.height_unit))); card.addView(calculate,new LinearLayout.LayoutParams(-1,dp(54)));
+        Button calculate = new Button(this); calculate.setId(R.id.calculate); calculate.setText(R.string.calculate); calculate.setTextColor(Color.WHITE); calculate.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(36,93,108))); card.addView(calculate,new LinearLayout.LayoutParams(-1,dp(54)));
         Button reset = new Button(this); reset.setText(R.string.reset); reset.setId(R.id.reset); card.addView(reset,new LinearLayout.LayoutParams(-1,dp(50)));
         resultCard = new LinearLayout(this); resultCard.setOrientation(LinearLayout.VERTICAL); resultCard.setPadding(dp(20),dp(16),dp(20),dp(16)); resultCard.setBackground(background(Color.rgb(226,237,240)));
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1,-2); rp.topMargin=dp(18); page.addView(resultCard,rp);
