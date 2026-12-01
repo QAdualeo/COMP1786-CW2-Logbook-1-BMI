@@ -96,20 +96,62 @@ public class MainActivity extends Activity {
         result.setText(R.string.ready); category.setText(""); normalized.setText(""); resultCard.setBackground(background(Color.rgb(226,237,240)));
     }
     private void calculate() {
-        clearResult(); weight.setError(null); height.setError(null); double kg=0,m=0; boolean valid=true;
-        try { kg=BmiCalculator.kilograms(BmiCalculator.number(weight.getText().toString()),weightUnit.getSelectedItemPosition()); BmiCalculator.validateWeight(kg); }
-        catch (IllegalArgumentException e) { weight.setError(e.getMessage()); valid=false; }
-        try { m=BmiCalculator.metres(BmiCalculator.number(height.getText().toString()),heightUnit.getSelectedItemPosition()); BmiCalculator.validateHeight(m); }
-        catch (IllegalArgumentException e) { height.setError(e.getMessage()); valid=false; }
-        if(!valid) { result.setText(R.string.invalid); return; }
-        ((InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(weight.getWindowToken(),0);
-        weight.clearFocus(); height.clearFocus();
-        double bmi=BmiCalculator.calculate(kg,m);
-        result.setText(String.format(Locale.UK,"BMI %.2f",bmi)); category.setText(BmiCalculator.category(bmi));
-        normalized.setText(String.format(Locale.UK,"%.2f kg ÷ (%.3f m × %.3f m)\nCategory uses the unrounded BMI value.",kg,m,m));
-        int[] colors={0xFFE1EDF7,0xFFE0EEE5,0xFFFFEED9,0xFFF3E4EA};
-        resultCard.setBackground(background(colors[BmiCalculator.categoryIndex(bmi)])); hasResult=true;
-        result.announceForAccessibility(result.getText()+", "+category.getText());
+        clearResult();
+        weight.setError(null);
+        height.setError(null);
+
+        double kg = 0;
+        double metres = 0;
+        boolean valid = true;
+
+        try {
+            double inputWeight = BmiCalculator.number(weight.getText().toString());
+            kg = BmiCalculator.kilograms(inputWeight,
+                    weightUnit.getSelectedItemPosition());
+            BmiCalculator.validateWeight(kg);
+        } catch (IllegalArgumentException e) {
+            weight.setError(e.getMessage());
+            valid = false;
+        }
+
+        try {
+            double inputHeight = BmiCalculator.number(height.getText().toString());
+            metres = BmiCalculator.metres(inputHeight,
+                    heightUnit.getSelectedItemPosition());
+            BmiCalculator.validateHeight(metres);
+        } catch (IllegalArgumentException e) {
+            height.setError(e.getMessage());
+            valid = false;
+        }
+
+        // Dismiss the keyboard so errors and Reset stay visible.
+        InputMethodManager keyboard = (InputMethodManager)
+                getSystemService(Context.INPUT_METHOD_SERVICE);
+        keyboard.hideSoftInputFromWindow(weight.getWindowToken(), 0);
+        weight.clearFocus();
+        height.clearFocus();
+
+        if (!valid) {
+            result.setText(R.string.invalid);
+            return;
+        }
+
+        double bmi = BmiCalculator.calculate(kg, metres);
+        showResult(bmi, kg, metres);
+    }
+
+    private void showResult(double bmi, double kg, double metres) {
+        result.setText(String.format(Locale.UK, "BMI %.2f", bmi));
+        category.setText(BmiCalculator.category(bmi));
+        normalized.setText(String.format(Locale.UK,
+                "%.2f kg ÷ (%.3f m × %.3f m)\nCategory uses the unrounded BMI value.",
+                kg, metres, metres));
+
+        int[] colors = {0xFFE1EDF7, 0xFFE0EEE5, 0xFFFFEED9, 0xFFF3E4EA};
+        int index = BmiCalculator.categoryIndex(bmi);
+        resultCard.setBackground(background(colors[index]));
+        hasResult = true;
+        result.announceForAccessibility(result.getText() + ", " + category.getText());
     }
     @Override public void onSaveInstanceState(Bundle state) {
         state.putString("weight",weight.getText().toString()); state.putString("height",height.getText().toString());
