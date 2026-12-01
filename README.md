@@ -10,13 +10,13 @@ Adult reference categories apply to ages 20+; BMI is a screening measure, not a 
 
 ## Build
 
-Use JDK 17+, Android SDK 35 and installed Gradle 8.11.1. Open this project in Android Studio and select that Gradle distribution if prompted. Run `gradle assembleDebug lintDebug`. You can generate a wrapper with `gradle wrapper --gradle-version 8.11.1`. The separate local source ZIP includes the wrapper already.
+Open this project in Android Studio with JDK 17+ and Android SDK 35. Let Android Studio create local.properties for the SDK path. The Gradle 8.11.1 wrapper is included. Run `./gradlew assembleDebug lintDebug` (Windows: `gradlew.bat assembleDebug lintDebug`). The first build needs an internet connection to download the build tools.
 
 Application ID: `com.comp1786.bmi`.
 
 ## Verification
 
-26 independent Java checks and 12 emulator assertions passed. Debug build and Android lint completed with zero errors. Physical-device testing has not been performed.
+26 independent Java checks and 15 emulator UI checks passed. Debug build and Android lint completed with zero errors. Physical-device testing has not been performed.
 
 Category reference: https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html
 
